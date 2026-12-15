@@ -1,0 +1,20 @@
+{
+  "name": "java_dsa_programs",
+  "version": "1.0.0",
+  "description": "A collection of Java programs created while learning and practicing Core Java, Data Structures, Algorithms, Collections Framework, and problem-solving techniques.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sakhi-shraddha-sst/Java_DSA_Programs.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sakhi-shraddha-sst/Java_DSA_Programs/issues"
+  },
+  "homepage": "https://github.com/sakhi-shraddha-sst/Java_DSA_Programs#readme"
+}
