@@ -4,7 +4,7 @@
   "description": "A collection of Java programs created while learning and practicing Core Java, Data Structures, Algorithms, Collections Framework, and problem-solving techniques.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npx playwright test"
   },
   "repository": {
     "type": "git",
@@ -16,5 +16,15 @@
   "bugs": {
     "url": "https://github.com/sakhi-shraddha-sst/Java_DSA_Programs/issues"
   },
-  "homepage": "https://github.com/sakhi-shraddha-sst/Java_DSA_Programs#readme"
+  "homepage": "https://github.com/sakhi-shraddha-sst/Java_DSA_Programs#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0",
+    "playwright-core": "^1.66.0",
+    "undici-types": "^8.9.0"
+  }
 }
