@@ -31,30 +31,37 @@ jobs:
           mapfile -t java_files < <(find . -name "*.java" -not -path "./out/*" | sort)
           if [ "${#java_files[@]}" -eq 0 ]; then
             echo "No .java files found." | tee -a reports/java-test-results.txt
-          else
-            javac -d out "${java_files[@]}"
-            echo "Compiled ${#java_files[@]} Java files cleanly." >> reports/java-test-results.txt
-
-            ran_count=0
-            while IFS= read -r class_file; do
-              rel="${class_file#out/}"
-              class_name="${rel%.class}"
-              class_name="${class_name//\//.}"
-
-              if [[ "$class_name" == *\$* ]]; then
-                continue
-              fi
-
-              if javap -cp out "$class_name" 2>/dev/null | grep -q "public static void main(java.lang.String\[\])"; then
-                echo "--- Running $class_name ---" >> reports/java-test-results.txt
-                java -cp out "$class_name" >> reports/java-test-results.txt 2>&1
-                ran_count=$((ran_count + 1))
-              fi
-            done < <(find out -name "*.class" | sort)
-
-            echo "Total runnable Java classes executed and passed: $ran_count" >> reports/java-test-results.txt
+            exit 0
           fi
 
+          echo "Found ${#java_files[@]} Java files."
+          javac -d out "${java_files[@]}"
+          echo "Compiled ${#java_files[@]} Java files cleanly." | tee -a reports/java-test-results.txt
+
+          ran_count=0
+          while IFS= read -r class_file; do
+            rel="${class_file#out/}"
+            class_name="${rel%.class}"
+            class_name="${class_name//\//.}"
+
+            if [[ "$class_name" == *\$* ]]; then
+              continue
+            fi
+
+            if javap -cp out "$class_name" 2>/dev/null | grep -q "public static void main(java.lang.String\[\])"; then
+              echo "--- Running $class_name ---" | tee -a reports/java-test-results.txt
+              if ! java -cp out "$class_name" >> reports/java-test-results.txt 2>&1; then
+                echo "FAILED while running: $class_name"
+                echo "=== Last lines of reports/java-test-results.txt ==="
+                tail -n 30 reports/java-test-results.txt
+                exit 1
+              fi
+              ran_count=$((ran_count + 1))
+            fi
+          done < <(find out -name "*.class" | sort)
+
+          echo "Total runnable Java classes executed and passed: $ran_count" | tee -a reports/java-test-results.txt
+          
       - name: Set up Node.js (if package.json exists)
         if: hashFiles('package.json') != ''
         uses: actions/setup-node@v7
