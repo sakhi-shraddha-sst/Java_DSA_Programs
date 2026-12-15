@@ -1,0 +1,87 @@
+name: Daily Java, DSA & SDET Verification
+
+on:
+  schedule:
+    # Runs daily at 02:30 UTC (08:00 AM IST); cron start times can vary under load
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Compile and run Java programs
+        run: |
+          set -euo pipefail
+          mkdir -p out reports
+          : > reports/java-test-results.txt
+
+          mapfile -t java_files < <(find . -name "*.java" -not -path "./out/*" | sort)
+          if [ "${#java_files[@]}" -eq 0 ]; then
+            echo "No .java files found." | tee -a reports/java-test-results.txt
+          else
+            javac -d out "${java_files[@]}"
+            echo "Compiled ${#java_files[@]} Java files cleanly." >> reports/java-test-results.txt
+
+            ran_count=0
+            while IFS= read -r class_file; do
+              rel="${class_file#out/}"
+              class_name="${rel%.class}"
+              class_name="${class_name//\//.}"
+
+              if [[ "$class_name" == *\$* ]]; then
+                continue
+              fi
+
+              if javap -cp out "$class_name" 2>/dev/null | grep -q "public static void main(java.lang.String\[\])"; then
+                echo "--- Running $class_name ---" >> reports/java-test-results.txt
+                java -cp out "$class_name" >> reports/java-test-results.txt 2>&1
+                ran_count=$((ran_count + 1))
+              fi
+            done < <(find out -name "*.class" | sort)
+
+            echo "Total runnable Java classes executed and passed: $ran_count" >> reports/java-test-results.txt
+          fi
+
+      - name: Set up Node.js (if package.json exists)
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Install Node dependencies and run JS/TS checks (if package.json exists)
+        if: hashFiles('package.json') != ''
+        run: |
+          set -euo pipefail
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+          npm test
+
+      - name: Commit updated report if changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          if git diff --staged --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "chore: update daily verification report"
+            git pull --rebase origin main
+            git push
+          fi
