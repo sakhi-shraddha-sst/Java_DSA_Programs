@@ -1,4 +1,4 @@
-name: Daily Java DSA Verification
+name: Daily Java DSA Scripts Verification
 
 on:
   schedule:
