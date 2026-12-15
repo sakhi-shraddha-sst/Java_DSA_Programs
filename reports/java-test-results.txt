@@ -1,0 +1,154 @@
+Compiled 67 Java files cleanly.
+--- Running AllPrimeNumbers ---
+All the Prime numbers within 1 and 45 are:
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 --- Running AllPrimeNumbers2 ---
+All the Prime numbers within 1 and 45 are:
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 --- Running AnagramChecker ---
+"Listen" and "Silent" are anagrams: true
+--- Running ArrayReversal ---
+Original: [1, 2, 3, 4, 5]
+Reversed: [5, 4, 3, 2, 1]
+--- Running BinarySearchDemo ---
+4
+--- Running BubbleSort ---
+Original array: [64, 34, 25, 12, 22, 11, 90]
+Sorted array: [11, 12, 22, 25, 34, 64, 90]
+--- Running CaseConversion ---
+Original: Java Programming
+Case converted: jAVA pROGRAMMING
+--- Running CharOccurrence ---
+{a=2, t=2, u=1, i=1, m=1, n=1, o=2}
+--- Running CollectionConverter ---
+Original List: [Alice, Bob, Alice, Charlie]
+After List to Set conversion: [Bob, Alice, Charlie]
+After Set to List conversion: [Bob, Alice, Charlie]
+--- Running CollectionsDemo ---
+ArrayList: [Apple, Banana, Apple]
+HashSet: [Apple, Banana]
+HashMap: {Apple=5, Orange=2, Banana=3}
+Apple count: 5
+--- Running CommonElementsFinder ---
+Common elements: [3, 4, 5]
+--- Running CompoundInterest ---
+Compound Interest = 2100.000000000002
+Amount = 12100.000000000002
+--- Running ContentionDemo ---
+--- Running DigitExtractor ---
+Original string: abc123def456ghi789
+Extracted digits (regex): 123456789
+Extracted digits (manual): 123456789
+--- Running DuplicateFinder ---
+Duplicate elements: [2, 8, 3]
+--- Running EvenOddFinder ---
+Even numbers: [2, 4, 6, 8]
+Odd numbers: [1, 3, 5, 7, 9]
+--- Running EvenOddIndexElements ---
+Even index elements: Java TestNG Jenkins 
+Odd index elements: Selenium Maven Docker --- Running Factorial ---
+Factorial of 5: 120 (loop)
+Factorial of 5: 120 (recursive)
+--- Running Fibonacci ---
+0 1 1 2 3 5 8 13 21 34 --- Running FindCharsDigitSymbol ---
+4
+3
+2
+--- Running FirstNonRepeatedChar ---
+First non-repeated character: p
+--- Running FrequencyCounter ---
+Frequency of elements:
+Apple: 3
+Grape: 1
+Orange: 4
+Banana: 2
+--- Running GreatestCommonDivisor ---
+GCD of 100 and 88 is 4
+--- Running LCM ---
+LCM of 15 and 25 : 75
+--- Running LargestInArray ---
+Largest number: 25
+--- Running LeapYear ---
+2024 is a leap year.
+--- Running LeapYearFinder ---
+2000 : Leap-year
+2002 : Non Leap-year
+--- Running LeapYearFinder2 ---
+2002 : Non - Leap Year
+--- Running LeapYearFinder3 ---
+2000 : Leap-year
+2002 : Non Leap-year
+--- Running LeapYearFinder4 ---
+2000 : Leap-year
+2002 : Non Leap-year
+--- Running LongestCommonPrefix ---
+fl
+--- Running LongestUniqueSubstring ---
+3
+--- Running MaximumSubarray ---
+6
+--- Running MergeSortedArrays ---
+Merged array: [1, 2, 3, 4, 5, 6, 7, 8, 10]
+--- Running MissingNumberFinder ---
+Missing number: 5
+--- Running NeonNumber1 ---
+Given number 9 is a Neon number
+--- Running NeonNumber2 ---
+Given number 9 is a Neon number
+--- Running PairSumFinder ---
+Pairs with sum 6:
+(2, 4)
+(-2, 8)
+(5, 1)
+--- Running PalindromeCheck ---
+madam is palindrome: true
+--- Running PerimeterOfRectangle ---
+The perimeter of the rectangle is: 60
+--- Running PermutationOfString ---
+abc
+acb
+bac
+bca
+cab
+cba
+--- Running PrimeChecker ---
+17 is prime: true
+--- Running RemoveDuplicates ---
+Original: [1, 2, 3, 2, 5, 1, 6, 3, 7]
+Without duplicates: [1, 2, 3, 5, 6, 7]
+--- Running ReverseWords ---
+Original: Java Coding Interview
+Reversed words: avaJ gnidoC weivretnI
+--- Running RomanToInteger ---
+1994
+--- Running SecondLargestFinder ---
+Second largest number: 34
+--- Running SimpleInterest ---
+Simple interest = 2500.0
+--- Running SmallestInArray ---
+Smallest number: 3
+--- Running SortedArrayCheck ---
+Array is sorted: true
+--- Running StringIntConversion ---
+String to Integer: 12345
+Integer to String: 12345
+--- Running StringLengthWithoutMethod ---
+Length of string: 10
+--- Running StringReversal ---
+Reversed: noitamotua
+--- Running SubstringCheck ---
+The string "Hello, world!" contains the substring "world".
+--- Running SumOfDigits ---
+Sum of digits: 15
+--- Running SwapNumbers ---
+Before: a = 10, b = 20
+After: a = 20, b = 10
+--- Running ThreeSum ---
+[[-1, -1, 2], [-1, 0, 1]]
+--- Running VowelConsonantCounter ---
+Vowels: 7, Consonants: 8
+--- Running VowelorConsonant1 ---
+b is a consonant
+--- Running VowelorConsonant2 ---
+B is a consonant
+--- Running VowelorConsonant3 ---
+i is a vowel--- Running VowelorConsonant4 ---
+Enter a character: o is a vowelTotal runnable Java classes executed and passed: 61
