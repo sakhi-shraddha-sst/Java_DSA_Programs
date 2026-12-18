@@ -72,7 +72,7 @@ Largest number: 25
 2000 : Leap-year
 2002 : Non Leap-year
 --- Running LeapYearFinder2 ---
-2086 : Non - Leap Year
+2021 : Non - Leap Year
 --- Running LeapYearFinder3 ---
 2000 : Leap-year
 2002 : Non Leap-year
