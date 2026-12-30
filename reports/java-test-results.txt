@@ -1,4 +1,4 @@
-Compiled 67 Java files cleanly.
+Compiled 68 Java files cleanly.
 --- Running AllPrimeNumbers ---
 All the Prime numbers within 1 and 45 are:
 2 3 5 7 11 13 17 19 23 29 31 37 41 43 --- Running AllPrimeNumbers2 ---
@@ -72,7 +72,7 @@ Largest number: 25
 2000 : Leap-year
 2002 : Non Leap-year
 --- Running LeapYearFinder2 ---
-1983 : Non - Leap Year
+1981 : Non - Leap Year
 --- Running LeapYearFinder3 ---
 2000 : Leap-year
 2002 : Non Leap-year
@@ -114,6 +114,10 @@ cba
 --- Running RemoveDuplicates ---
 Original: [1, 2, 3, 2, 5, 1, 6, 3, 7]
 Without duplicates: [1, 2, 3, 5, 6, 7]
+--- Running Remove_Garbage_In_Sentence ---
+[i, am, interested, in, testing]
+i am interested in testing
+@#1&@3$
 --- Running ReverseWords ---
 Original: Java Coding Interview
 Reversed words: avaJ gnidoC weivretnI
@@ -151,4 +155,4 @@ b is a consonant
 B is a consonant
 --- Running VowelorConsonant3 ---
 i is a vowel--- Running VowelorConsonant4 ---
-Enter a character: o is a vowelTotal runnable Java classes executed and passed: 61
+Enter a character: o is a vowelTotal runnable Java classes executed and passed: 62
